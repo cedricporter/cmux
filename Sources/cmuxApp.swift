@@ -169,6 +169,7 @@ struct cmuxApp: App {
     @AppStorage(KeyboardShortcutSettings.Action.renameWorkspace.defaultsKey) private var renameWorkspaceShortcutData = Data()
     @AppStorage(KeyboardShortcutSettings.Action.openFolder.defaultsKey) private var openFolderShortcutData = Data()
     @AppStorage(KeyboardShortcutSettings.Action.closeWorkspace.defaultsKey) private var closeWorkspaceShortcutData = Data()
+    @AppStorage(KeyboardShortcutSettings.Action.terminalFind.defaultsKey) private var terminalFindShortcutData = Data()
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     private var browserToolbarAccessorySpacing: Int {
@@ -646,13 +647,12 @@ struct cmuxApp: App {
             // Find
             CommandGroup(after: .textEditing) {
                 Menu(String(localized: "menu.find.title", defaultValue: "Find")) {
-                    Button(String(localized: "menu.find.find", defaultValue: "Find…")) {
+                    splitCommandButton(title: String(localized: "menu.find.find", defaultValue: "Find…"), shortcut: terminalFindMenuShortcut) {
 #if DEBUG
-                        dlog("find.menu Cmd+F fired")
+                        dlog("find.menu \(terminalFindMenuShortcut.displayString) fired")
 #endif
                         activeTabManager.startSearch()
                     }
-                    .keyboardShortcut("f", modifiers: .command)
 
                     Button(String(localized: "menu.find.findNext", defaultValue: "Find Next")) {
                         activeTabManager.findNext()
@@ -962,6 +962,13 @@ struct cmuxApp: App {
         decodeShortcut(
             from: closeWorkspaceShortcutData,
             fallback: KeyboardShortcutSettings.Action.closeWorkspace.defaultShortcut
+        )
+    }
+
+    private var terminalFindMenuShortcut: StoredShortcut {
+        decodeShortcut(
+            from: terminalFindShortcutData,
+            fallback: KeyboardShortcutSettings.Action.terminalFind.defaultShortcut
         )
     }
 

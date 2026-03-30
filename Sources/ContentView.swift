@@ -5200,7 +5200,7 @@ struct ContentView: View {
         case "palette.browserZoomReset":
             return "⌘0"
         case "palette.terminalFind":
-            return "⌘F"
+            return KeyboardShortcutSettings.shortcut(for: .terminalFind).displayString
         case "palette.terminalFindNext":
             return "⌘G"
         case "palette.terminalFindPrevious":
@@ -5890,7 +5890,7 @@ struct ContentView: View {
                 commandId: "palette.terminalFind",
                 title: constant(String(localized: "command.terminalFind.title", defaultValue: "Find…")),
                 subtitle: terminalPanelSubtitle,
-                shortcutHint: "⌘F",
+                shortcutHint: KeyboardShortcutSettings.shortcut(for: .terminalFind).displayString,
                 keywords: ["terminal", "find", "search"],
                 when: { $0.bool(CommandPaletteContextKeys.panelIsTerminal) }
             )
